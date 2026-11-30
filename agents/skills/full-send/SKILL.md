@@ -39,7 +39,7 @@ Whenever writing text for a human to read (comments, PR descriptions, etc.), use
 
 ### Prove it
 
-Get proof for every change made. See "Proof".
+Get irrefutable proof for every change made. See "Proof".
 
 ### Finalize the code with feedback
 
