@@ -25,8 +25,6 @@ Open a todolist with one entry per phase before launching anything.
 
 Spawn all N workers in one message as general background subagents.
 
-When a worker must start from a non-default pushed branch, pass `cloud_base_branch`.
-
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
 
 If a worker drops out, proceed with N-1 and note it.

@@ -23,36 +23,34 @@ In unknown environments, don't do anything extra.
 
 ### Implement the change
 
-First implement the proposal agreed upon (if there is one) with the smallest change that works. Follow all agreed upon principles and best practices, and align with existing codebase patterns and design.
+First implement the proposal agreed upon (if there is one) with the smallest change that works. Follow all agreed upon principles and best practices, and align with existing codebase patterns and design. Focus on the simplest, cleanest change and prefer new primitives over "hacks". "as much code as necessary, but no more".
 
 Iterate, test, and refine the code until you're happy with it. Make sure not to introduce regressions. Make sure to validate your work as you build - test the code, take and review screenshots and recordings if applicable, etc.
 
-Guiding principles:
-
-- simplicity
-- succinct tests. keep them narrow and focused if they exist
-- prefer new primitives over "hacks"
-
-All in all, this can be summed up as "as much code as necessary, but no more".
-
 Whenever writing text for a human to read (comments, PR descriptions, etc.), use the "humanize" skill to humanize it.
+
+### Review and iterate
+
+Call the skills for "audit-for-simplicity" and "subagents". Call the "deslop" skill if it's available and deslop this code.
+
+Depending on the complexity of the change, do an appropriate combination of the following until the change is ready:
+
+- Subagent reviews
+- Other-agent reviews. Use Claude or GPT (whichever you are not, or both if you are neither) subagents to review your changes. Bounce back and forth with them until you both agree on the change. You have final say if you ultimately cannot agree, but inform the user of this.
+- Audits for simplicity
+
+Do as many rounds as necessary until the change passes muster; always do at least one round. Make sure there are no more valid improvements coming up that you deem should be addressed. When doing multiple rounds, have all reviewers give scores on their review axis at the end of each round so you can track improvement.
+
+#### Definition of ready
+
+- If this project has CI, make sure CI (or equivalent run locally) is green.
+- Exercise and list every new or changed state in a running app.
+- Surprises from review are either intentionally ignored and will be reported on, or are fixed.
+- Reviews are getting scores of at least 8+.
 
 ### Prove it
 
 Get irrefutable proof for every change made. See "Proof".
-
-### Finalize the code with feedback
-
-Call the skills for "audit-for-simplicity" and "subagents".
-
-Depending on the complexity of the change, do an appropriate combination of:
-
-- Subagent reviews.
-- Other-agent reviews. Use Claude or GPT (whichever you are not, or both if you are neither) subagents to review your changes. Bounce back and forth with them until you both agree on the change. You have final say if you ultimately cannot agree, but inform the user of this.
-- Audits for simplicity. Do as many rounds as you think you should - a good baseline is continuing until no more valid improvements come up.
-- Call the "deslop" skill if it's available and deslop this code
-
-If this project has CI, make sure CI is green. 
 
 ### Finishing up
 
@@ -71,8 +69,8 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 - Add one focused test that fails without the fix, when the behavior has none
   and the repo has a test setup.
 - For UI and runtime behavior, run the app and look at the change. Green mocked
-  tests do not prove that the user experience works. Attach screenshots to the
-  PR when they help and you have a way to upload them.
+  tests do not prove that the user experience works.
+- Attach screenshots and/or videos to the PR when possible and as appropriate to demonstrate relevant exercised states etc.
 
 When you cannot find a way to prove a change, you do not have full confidence.
 Ask the user.
