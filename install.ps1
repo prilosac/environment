@@ -7,7 +7,7 @@ Install environment configs for native Windows. WSL should use install.sh.
 .EXAMPLE
 .\install.ps1 -Only nvim,nvim-ai -Copy -DryRun
 .EXAMPLE
-.\install.ps1 -Render opencode2 -Profile work
+.\install.ps1 -Render -Profile work
 #>
 [CmdletBinding()]
 param(
@@ -19,7 +19,7 @@ param(
     [switch]$Link,
     [switch]$Yes,
     [switch]$List,
-    [ValidateSet('opencode', 'opencode2')][string]$Render
+    [switch]$Render
 )
 
 $ErrorActionPreference = 'Stop'
@@ -41,12 +41,10 @@ $CanPrompt = -not $Yes -and -not $DryRun -and -not [Console]::IsInputRedirected
 $Modules = [ordered]@{
     'nvim' = 'Neovim core config + environment overrides'
     'nvim-ai' = 'Neovim AI plugins (Copilot)'
-    'opencode' = 'OpenCode 1 config'
-    'opencode2' = 'OpenCode 2 config + terminal settings'
+    'opencode' = 'OpenCode config + terminal settings'
     'agents-skills' = 'Shared agent skills'
     'claude-skills' = 'Claude skill links to shared skills'
 }
-$Defaults = @('nvim', 'nvim-ai', 'opencode2', 'agents-skills', 'claude-skills')
 $Changed = 0
 $Unchanged = 0
 $Backups = 0
@@ -180,8 +178,7 @@ function Write-Utf8($Path, $Content) {
 
 function Read-Jsonc($Path) {
     $json = [regex]::Replace([IO.File]::ReadAllText($Path), '(?m)^\s*//.*$', '')
-    # V1 has distinct keys such as "git branch -d*" and "git branch -D*".
-    # PSCustomObject cannot represent both. Use case-sensitive dictionaries.
+    # Use dictionaries so Merge-Json can recurse and assign keys uniformly.
     if ($PSVersionTable.PSVersion.Major -ge 6) {
         return ConvertFrom-Json -InputObject $json -AsHashtable
     }
@@ -199,20 +196,18 @@ function Merge-Json($Base, $Overlay) {
     }
 }
 
-function Render-OpenCode($Version) {
-    $basePath = Join-Path $RepoDir ".config/$Version/base.jsonc"
+function Render-OpenCode {
+    $basePath = Join-Path $RepoDir '.config/opencode/base.jsonc'
     if ($Profile -eq 'personal') { return [IO.File]::ReadAllText($basePath) }
     $base = Read-Jsonc $basePath
-    $overlay = Read-Jsonc (Join-Path $RepoDir ".config/$Version/work.jsonc")
-    if ($Version -eq 'opencode2') {
-        # V2 permission arrays append; other arrays replace, as in install.sh.
-        $permissions = @(@($base.permissions) + @($overlay.permissions) | Where-Object { $null -ne $_ })
-        $overlay['permissions'] = $permissions
-        foreach ($name in $overlay.agents.Keys) {
-            $original = if ($base.agents) { $base.agents[$name] }
-            if ($null -ne $original.permissions -and $null -ne $overlay.agents[$name].permissions) {
-                $overlay.agents[$name]['permissions'] = @($original.permissions) + @($overlay.agents[$name].permissions)
-            }
+    $overlay = Read-Jsonc (Join-Path $RepoDir '.config/opencode/work.jsonc')
+    # Permission arrays append; other arrays replace, as in install.sh.
+    $permissions = @(@($base.permissions) + @($overlay.permissions) | Where-Object { $null -ne $_ })
+    $overlay['permissions'] = $permissions
+    foreach ($name in $overlay.agents.Keys) {
+        $original = if ($base.agents) { $base.agents[$name] }
+        if ($null -ne $original.permissions -and $null -ne $overlay.agents[$name].permissions) {
+            $overlay.agents[$name]['permissions'] = @($original.permissions) + @($overlay.agents[$name].permissions)
         }
     }
     Merge-Json $base $overlay
@@ -221,13 +216,13 @@ function Render-OpenCode($Version) {
         ($base | ConvertTo-Json -Depth 100) + "`n"
 }
 
-function Install-OpenCode($Version) {
+function Install-OpenCode {
     $dest = Join-Path $OpenCodeDir 'opencode.jsonc'
     if ($Profile -eq 'personal') {
-        Install-Path (Join-Path $RepoDir ".config/$Version/base.jsonc") $dest
+        Install-Path (Join-Path $RepoDir '.config/opencode/base.jsonc') $dest
     } else {
-        $content = Render-OpenCode $Version
-        $last = Join-Path $StateDir "rendered-$Version.jsonc"
+        $content = Render-OpenCode
+        $last = Join-Path $StateDir 'opencode.jsonc'
         $item = Get-InstalledItem $dest
         if ($item -and -not (Test-Link $item) -and -not $item.PSIsContainer -and [IO.File]::ReadAllText($dest) -ceq $content) {
             Write-Record 'unchanged' $dest
@@ -243,15 +238,10 @@ function Install-OpenCode($Version) {
         }
         if (-not $DryRun) { Write-Utf8 $last $content }
     }
-    if ($Version -eq 'opencode2') {
-        Install-Path (Join-Path $RepoDir '.config/opencode2/cli.json') (Join-Path $OpenCodeDir 'cli.json')
-    }
+    Install-Path (Join-Path $RepoDir '.config/opencode/cli.json') (Join-Path $OpenCodeDir 'cli.json')
 }
 
 function Resolve-Selection {
-    if ($Enabled -contains 'opencode' -and $Enabled -contains 'opencode2') {
-        throw 'opencode and opencode2 are mutually exclusive: both install opencode.jsonc.'
-    }
     if ($Enabled -contains 'claude-skills' -and $Enabled -notcontains 'agents-skills') {
         Write-Host 'note: claude-skills requires agents-skills - enabling it'
         $script:Enabled += 'agents-skills'
@@ -291,7 +281,7 @@ function Invoke-Install {
             'nvim-ai' {
                 Install-Path (Join-Path $RepoDir '.config/nvim/lua/plugins/ai.lua') (Join-Path $NvimDir 'lua/plugins/ai.lua')
             }
-            { $_ -in 'opencode', 'opencode2' } { Install-OpenCode $name }
+            'opencode' { Install-OpenCode }
             { $_ -in 'agents-skills', 'claude-skills' } {
                 foreach ($skill in Get-ChildItem -LiteralPath (Join-Path $RepoDir 'agents/skills') -Directory) {
                     $shared = Join-Path $UserHome ".agents/skills/$($skill.Name)"
@@ -347,30 +337,29 @@ try {
     foreach ($name in @($Only) + @($Skip)) {
         if (-not $Modules.Contains($name)) { throw "Unknown module '$name'. Available: $($Modules.Keys -join ', ')" }
     }
-    $Enabled = if ($Only.Count) { @($Only | Select-Object -Unique) } else { $Defaults }
+    $Enabled = if ($Only.Count) { @($Only | Select-Object -Unique) } else { @($Modules.Keys) }
     $Enabled = @($Enabled | Where-Object { $Skip -notcontains $_ })
-    if ($Render) { Write-Output (Render-OpenCode $Render); return }
+    if ($Render) { Write-Output (Render-OpenCode); return }
     if ($List) { Show-Modules; return }
     if ($CanPrompt -and -not $Only.Count -and -not $Skip.Count) {
         :menu while ($true) {
             Show-Modules
-            $choice = Read-Host 'toggle 1-6 / (a)ll / (n)one / (d)ry-run / Enter=install / (q)uit'
+            $choice = Read-Host "toggle 1-$($Modules.Count) / (a)ll / (n)one / (d)ry-run / Enter=install / (q)uit"
             switch ($choice) {
                 '' { break menu }
                 'q' { return }
-                'a' { $Enabled = $Defaults }
+                'a' { $Enabled = @($Modules.Keys) }
                 'n' { $Enabled = @() }
                 'd' {
                     $DryRun = $true
                     try { Invoke-Install } catch { Write-Host $_.Exception.Message }
                     finally { $DryRun = $false }
                 }
-                { $_ -match '^[1-6]$' } {
+                { $_ -in 1..$Modules.Count } {
                     $name = @($Modules.Keys)[[int]$choice - 1]
                     if ($Enabled -contains $name) {
                         $Enabled = @($Enabled | Where-Object { $_ -ne $name })
                     } else {
-                        if ($name -in 'opencode', 'opencode2') { $Enabled = @($Enabled | Where-Object { $_ -notin 'opencode', 'opencode2' }) }
                         $Enabled += $name
                     }
                 }
