@@ -11,7 +11,7 @@ Use the "humanize" skill to improve your prose if it's available in this environ
 
 Always create a PR on the current branch unless otherwise specified. Stop and ask the user how to proceed if you find yourself needing to take any destructive actions.
 
-Always create PRs as drafts until they are finalized or asked otherwise - CI only runs on PRs marked ready for review by a human, so this saves us CI minutes.
+Always create PRs as drafts until they are finalized or asked otherwise - CI only runs on PRs marked ready for review, so this saves us CI minutes.
 
 PR descriptions should be written for a human to be able to quickly review, understand the scope of the change and its impact, and allow them to easily verify changes. To this end, include Mermaid diagrams, screenshots, short videos, or whatever artefacts are applicable for this change. The PR needs to contain irrefutable proof to convince the reviewer that the changes achieve the desired means and give them confidence it was done in a reasonable way.
 

@@ -7,7 +7,7 @@ Babysitting a PR means watching and iterating on it until it is ready to merge. 
 
 - Watching for Code Review comments on GitHub
 - Iteratively dealing with them by either responding with changes or ignoring them, using your best judgement
-- If asked to finalize the PR, mark it ready for review and verify CI passes (draft PRs often do not run CI)
+- If asked to finalize the PR, mark it ready for review and verify CI passes (draft PRs often do not run CI). Only do this at the very end once - otherwise run the jobs that CI runs locally when possible.
 
 Use the bundled watcher, not a new polling script (Python 3 and existing `gh` authentication):
 
