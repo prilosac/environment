@@ -1,0 +1,20 @@
+// Personal overlay - merged on top of base.jsonc by the installer when the
+// personal profile is selected. Holds any personal-only configs
+//
+// NOTE: comments must be full-line "//" to play nice with jq in the merge
+{
+  "mcp": {
+    "servers": {
+      // Full path because the OpenCode service may not have ~/.railway/bin on its PATH
+      "railway": {
+        "type": "local",
+        "command": ["{env:HOME}/.railway/bin/railway", "mcp"],
+        "protocol": "legacy"
+      },
+      "elevenlabs": {
+        "type": "remote",
+        "url": "https://api.elevenlabs.io/v1/mcp"
+      }
+    }
+  }
+}
