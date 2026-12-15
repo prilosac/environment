@@ -11,7 +11,8 @@
     "amazon-bedrock": {
       "settings": {
         "region": "us-west-2",
-        "profile": "programmatic-ai"
+        //"profile": "programmatic-ai"
+        "profile": "sandbox"
       }
     }
   },
