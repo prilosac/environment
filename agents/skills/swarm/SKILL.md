@@ -1,9 +1,11 @@
 ---
 name: swarm
-description: "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
+description: "Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
 ---
 
 # Swarm
+
+Fan out N parallel workers, drain them, and return one report.
 
 ## Start
 

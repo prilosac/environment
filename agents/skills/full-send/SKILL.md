@@ -13,11 +13,11 @@ Only assume full autonomy (and thus, only follow the below instructions) when ex
 
 Figure out what environment you're in. If remote is a GitHub URL, you're in GitHub. If remote is a different URL and most commits in the history have a Gerrit-style Change-Id, then it's Gerrit. Otherwise it's unknown.
 
-In GitHub environments, call the skill tool for "github-pr-issue" and "github-babysit-pr" if they're available in this environment to carry a PR through to ready. Use them when finishing up the implementation to make a PR and babysit it until it's ready.
+Definition of "ready-to-merge" in different environments:
 
-In Gerrit environments, we use CRs which are based on a single commit on top of main. --amend a single commit as needed when making changes so that the final ready-to-review commit is one commit on top of main. Do not push anything up in Gerrit environments unless explicitly asked, and when asked, use `git review` to do so.
-
-In unknown environments, don't do anything extra.
+- GitHub: call the skill tool for "github-pr-issue" and "github-babysit-pr" if they're available in this environment to carry a PR through to ready. Use them when finishing up the implementation to make a PR and babysit it until it's ready.
+- Gerrit: make all changes as a single commit on top on main because of Gerrit uses Change Requests (CRs) over PRs. --amend a single commit as needed when making changes so that the final ready-to-review commit is one commit on top of main. Do not push anything up in Gerrit environments unless explicitly asked, and when asked, use `git review` to do so.
+- Unknown: follow any explicit instructions from the user, otherwise fallback to developing as normal and getting all changes commited, but don't push or anything extra.
 
 ## Process
 
