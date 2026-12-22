@@ -1,13 +1,14 @@
 ---
 name: make-it-so
-description: Use when the user says "make it so" as a command to implement an agreed code change and get it ready to merge.
+description: Use when told to "make it so" for a code change in a project.
 ---
 
 # Make It So
 
-Follow these instructions only when the user explicitly says "make it so" as a command or invokes `$make-it-so`. A request like "make it so the button stays visible" describes a change and doesn't grant full autonomy.
+When asked to make it so, your job is to take what's been discussed and work end-to-end autonomously to see it all the way through to a ready-to-merge change. Implement the change, validate it, and get a finalized change ready.
 
-Implement and validate the agreed change autonomously until it's ready to merge.
+Only assume full autonomy (and thus, only follow the below instructions) when explicitly asked to "make it so" in a clear way.
+"Make it so" must stand alone as a command. A request like "make it so the button stays visible" doesn't invoke this skill.
 
 ## Context
 
