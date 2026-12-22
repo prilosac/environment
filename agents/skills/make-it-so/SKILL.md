@@ -1,13 +1,13 @@
 ---
-name: full-send
-description: Use when told to "full send" a code change in a project.
+name: make-it-so
+description: Use when the user says "make it so" as a command to implement an agreed code change and get it ready to merge.
 ---
 
-# Full Send
+# Make It So
 
-When asked to full send, your job is to take what's been discussed and work end-to-end autonomously to see it all the way through to a ready-to-merge change. Implement the change, validate it, and get a finalized change ready.
+Follow these instructions only when the user explicitly says "make it so" as a command or invokes `$make-it-so`. A request like "make it so the button stays visible" describes a change and doesn't grant full autonomy.
 
-Only assume full autonomy (and thus, only follow the below instructions) when explicitly asked to "full send" in a clear way.
+Implement and validate the agreed change autonomously until it's ready to merge.
 
 ## Context
 

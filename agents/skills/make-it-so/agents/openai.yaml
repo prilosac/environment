@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make It So"
+  short_description: "Take an agreed change through to a merge-ready PR"
+  default_prompt: "Use $make-it-so to implement the agreed change and take it through validation to a merge-ready PR."
