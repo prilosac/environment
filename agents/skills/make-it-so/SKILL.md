@@ -7,8 +7,7 @@ description: Use when told to "make it so" for a code change in a project.
 
 When asked to make it so, your job is to take what's been discussed and work end-to-end autonomously to see it all the way through to a ready-to-merge change. Implement the change, validate it, and get a finalized change ready.
 
-Only assume full autonomy (and thus, only follow the below instructions) when explicitly asked to "make it so" in a clear way.
-"Make it so" must stand alone as a command. A request like "make it so the button stays visible" doesn't invoke this skill.
+Only assume full autonomy (and thus, only follow the below instructions) when explicitly asked to "make it so" in a clear way as a standalone command.
 
 ## Context
 
