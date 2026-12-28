@@ -25,7 +25,7 @@ return {
 		config = function()
 			require("CopilotChat").setup({
 				context = "buffers",
-				model = "claude-sonnet-4.5",
+				model = "claude-sonnet-5.6",
 			})
 			vim.api.nvim_create_user_command("CC", function(opts)
 				-- vim.print(opts)
@@ -78,7 +78,7 @@ return {
 	-- 		provider = "copilot",
 	-- 		providers = {
 	-- 			copilot = {
-	-- 				model = "claude-sonnet-4.5",
+	-- 				model = "claude-sonnet-5.6",
 	-- 				disable_tools = false,
 	-- 				extra_request_body = {
 	-- 					temperature = 0.5,
