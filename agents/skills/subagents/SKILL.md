@@ -3,7 +3,7 @@ name: subagents
 description: Use whenever spawning subagents.
 ---
 
-1. Find the models the harness can run (in OpenCode, the `models` tool).
+1. Find the models the harness can run (in OpenCode, the `models` tool). Match on the model's name, not just its ID: the newest Claude models have unversioned IDs, such as `claude-agent/fable`.
 2. Choose by purpose (unless asked for "frontier" subagents, then use the heaviest models):
    - Cheap or bulk work: Luna/Haiku tier.
    - Heavier work and reviews: GPT 6.2 Sol or Claude Opus 5.6.
